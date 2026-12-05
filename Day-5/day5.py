@@ -1,7 +1,6 @@
-from itertools import product
+from collections import deque
 
 part2 = True   
-results = {}
 methods = ["appendnine", "appendFour", "replaceZeroToThree", "replaceOneToNine", "divideThree",  "bksp", "octal", "multiplySix", "multiplySeven"]
 
 def multiplySeven(value):
@@ -61,29 +60,6 @@ def octal(value):
         d+=str(b)
     return int(d)    
 
-def checkvalue(x):
-    value = 0
-    for y in x:
-        if y == "octal":
-            value = checkDigits(value,octal(value))            
-        if y == "bksp":
-            value = checkDigits(value,bksp(value))
-        if y == "replaceZeroToThree":
-            value = checkDigits(value,replaceZeroToThree(value))
-        if y == "replaceOneToNine": 
-            value = checkDigits(value,replaceOneToNine(value))
-        if y == "divideThree": 
-            value = checkDigits(value,divideThree(value))            
-        if y == "appendnine":
-            value = checkDigits(value,appendnine(value))
-        if y == "appendFour":
-            value = checkDigits(value,appendFour(value))          
-        if y == "multiplySix":
-            value = checkDigits(value,multiplySix(value))            
-        if y == "multiplySeven":
-            value = checkDigits(value,multiplySeven(value))                
-    return int(value)
-
 def checkDigits(value, changedvalue):
     if part2:
         d = 9999
@@ -92,27 +68,44 @@ def checkDigits(value, changedvalue):
     return changedvalue
 
 def main():
-    if part2:
-        e = 10
-    else:
-        e = 4
+    operations = {
+        "appendnine": appendnine,
+        "appendFour": appendFour,
+        "replaceZeroToThree": replaceZeroToThree,
+        "replaceOneToNine": replaceOneToNine,
+        "divideThree": divideThree,
+        "bksp": bksp,
+        "octal": octal,
+        "multiplySix": multiplySix,
+        "multiplySeven": multiplySeven
+    }
 
-    for r in range(1, e):
-        for x in product(methods, repeat=r):
-            a = int(checkvalue(list(x)))
-            results[a] = results.get(a, 0) + 1
+    maxdepth = 3
 
+    Q = deque([(0, 0)])
+    visited = set()
     resultvalue = 0
-    for y in results.keys():
-        resultvalue+= y
-        resultvalue = int(resultvalue)
 
-    count = 0
-    for y in results:
-        count += int(results[y])
+    while Q:
+        d, value = Q.popleft()
 
-    print(count)    
-    #print(results)
+        if value in visited:
+            continue
+
+        visited.add(value)
+        resultvalue += value
+
+        if not part2:
+            if d >= maxdepth:
+                continue
+
+        for method in methods:
+            newvalue = checkDigits(value, operations[method](value))
+
+            if newvalue not in visited:
+                Q.append((d + 1, newvalue))
+
+    print(len(visited))
     print(resultvalue)
     
 main()
