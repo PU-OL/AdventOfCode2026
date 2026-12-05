@@ -57,6 +57,6 @@ print(value)
 code2 = replaceCode(code)
 print(value)
 print(code2)
-for c in code2:
+for c in code2: #code2 tu code ändern für Aufgabenteil I
         count = count + findNext(c)
 print(count)
