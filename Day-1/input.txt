@@ -1968,25 +1968,3 @@ INSERT INTO aocdayone (id) VALUES (745);
  INSERT INTO aocdayone (id) VALUES (841);
  INSERT INTO aocdayone (id) VALUES (191);
  INSERT INTO aocdayone (id) VALUES (932);
- 
-SELECT 
-    id,
-    COUNT(*) AS frequency
-FROM 
-    aocdayone
-GROUP BY 
-    id
-ORDER BY 
-    frequency DESC
-LIMIT 3;
-
- SELECT 
-    id,
-    COUNT(*) AS frequency
-FROM 
-    aocdayone
-GROUP BY 
-    id
-ORDER BY 
-    frequency ASC
-LIMIT 3;
