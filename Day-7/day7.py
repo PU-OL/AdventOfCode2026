@@ -1,88 +1,69 @@
 import re
 data = {}
 target = "SHOVEL"
+target2 = "X"
 startname = []
-debug = True
+debug = False   #(17140.0, 14715.0)
 
-def calculate(key):
-    try:
-        if debug: print(key)
-        if key == startname: return False
-        relcords = data[key][0]
-        value1 = data[data[key][2][0]][1]
-        #if value1 is None: return True
-        x = 0
-        y = 0
-        if not data[key][2][1] == None:
-            value2 = data[data[key][2][1]][1]
-            #if value2 is None: return True
-            x = (value1[0] + value2[0])/2
-            y = (value1[1] + value2[1])/2
-        else:
-            x = value1[0] + relcords[0]
-            y = value1[1] + relcords[1]
-        
-        data[key][1] = (x,y)
-        print(f"Erfolgreich mit {data[key]}")
-        return False
-    except:
-        print(f"Fehler mit {data[key][2]} bei {data[key]}")
-        return True
-    
-
-with open("testinput.txt", "r", encoding="utf-8") as f:
+with open("input.txt", "r", encoding="utf-8") as f:
     for line in f:
         i = line.strip().split()
         relativcords = ()
         vorgaenger = ()
         startcords = ()
-        nachfolger = []
         if debug: print(i) 
+        if i[0] in data:
+            continue
         if i[2] == "between":
-            relativcords = (None, None)
+            relativcords = None
+            startcords = None
             vorgaenger = (i[3], i[5])
         elif i[2] == "at":
             j = re.split(",", i[3])
             startcords = (int(j[0].replace("+","")), int(j[1].replace("+","")))
-            relativcords = (None, None)
-            vorgaenger = (None, None)
+            relativcords = None
+            vorgaenger = None
             startname.append(i[0])
         else:
             j = re.split(",", i[2])
             relativcords = (int(j[0].replace("+","")), int(j[1].replace("+","")))
             vorgaenger = (i[4], None)
-            startcords = (None, None)
-        data[i[0]] = [relativcords, startcords ,vorgaenger, nachfolger]
-        #data[Name] = [relativecords(x,y), absolutecords(x,y), vorgaenger(Name, Name), nachfolger []]
+            startcords = None
+        data[i[0]] = [relativcords, startcords ,vorgaenger]
+        #data[Name] = [relativecords(x,y), absolutecords(x,y), vorgaenger(Name, Name)]
         
-for key in data:
-    if key == startname:
-        continue
-    if data[key][2][0] == None:
-        if data[key][2][1] == None:
+changed = True
+while changed:
+    changed = False
+    
+    for key in data:
+        if debug: print(f"Try {key}: {data[key]}")
+        if data[key][1] is not None:
             continue
-    for value in data:
-        if value == data[key][2][0] or value == data[key][2][1]:
-            if not key in data[value][3]:
-                data[value][3].append(key)
-                
-q = []
-for names in startname:
-    for i in data[names][3]:
-        q.append(i)
-print(q)
-
-while q:
-    key = q.pop(0)
-    calculate(key)
-    if not data[key][3] == []:
-        for i in data[key][3]:
-            q.append(i)
+        vorgaenger = data[key][2]
+        if vorgaenger is None or vorgaenger[0] not in data or (vorgaenger[1] not in data and vorgaenger[1] is not None):
+            continue
+        vorgaenger1 = data[vorgaenger[0]][1]
+        if vorgaenger1 is None:
+            continue           
+        relcords = data[key][0] 
+        if relcords is None:
+            vorgaenger2 = data[vorgaenger[1]][1]
+            if vorgaenger2 is None:
+                continue
+            x = (vorgaenger1[0] + vorgaenger2[0]) / 2
+            y = (vorgaenger1[1] + vorgaenger2[1]) / 2
+        else:
+            x = vorgaenger1[0] + relcords[0]
+            y = vorgaenger1[1] + relcords[1]
+        data[key][1] = (x,y)
+        print(f"Changed {key}: {data[key]}")
+        changed = True
 
 
 if(debug):    
     print(data)
     print(data[target])
-    print(data[startname])
-
-print(data[target][1])
+    print(startname)
+print(f"Lösung Teil 1: {data[target][1]}")
+print(f"Lösung Teil 2: {data[target2][1]}")
