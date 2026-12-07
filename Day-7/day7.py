@@ -10,12 +10,12 @@ def calculate(key):
         if key == startname: return False
         relcords = data[key][0]
         value1 = data[data[key][2][0]][1]
-        if value1 is None: return False
+        #if value1 is None: return True
         x = 0
         y = 0
         if not data[key][2][1] == None:
             value2 = data[data[key][2][1]][1]
-            if value2 is None: return False
+            #if value2 is None: return True
             x = (value1[0] + value2[0])/2
             y = (value1[1] + value2[1])/2
         else:
@@ -24,10 +24,10 @@ def calculate(key):
         
         data[key][1] = (x,y)
         print(f"Erfolgreich mit {data[key]}")
-        return True
+        return False
     except:
         print(f"Fehler mit {data[key][2]} bei {data[key]}")
-        return False
+        return True
     
 
 with open("testinput.txt", "r", encoding="utf-8") as f:
@@ -67,21 +67,14 @@ for key in data:
                 data[value][3].append(key)
                 
 q = []
-q2 = []
 for names in startname:
     for i in data[names][3]:
         q.append(i)
 print(q)
 
-while changed:
-    changed = False
+while q:
     key = q.pop(0)
-    
-    
-    if calculate(key):
-        changed = True
-        
-        q2.append(key)
+    calculate(key)
     if not data[key][3] == []:
         for i in data[key][3]:
             q.append(i)
