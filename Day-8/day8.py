@@ -52,7 +52,7 @@ print(f"Teil 2 mit der Länge {passwordlength}: {result2}")
 
 def calculateValue(targetlength: int, position: int, input: list = "abcde"):
     charlength = int(0)
-    charlength = int(len(input))+targetlength(targetlength+1)/2
+    charlength = int(len(input)+targetlength*(targetlength+1)/2)
     if charlength < position > charlength:
         ValueError("Invalid position")
     
