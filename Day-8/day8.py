@@ -1,3 +1,4 @@
+from math import isqrt, floor
 debug = False
 input = "vnjqwtdb"
 passwordstart = 1683
@@ -31,7 +32,7 @@ def getKeyvalue(passwordstart, passwordlength, seed=input):
     return seed
 
 seed1 = getKeyvalue(passwordstart, passwordlength)
-seed2 = getKeyvalue((passwordstart+partTwoValue),passwordlength)
+#seed2 = getKeyvalue((passwordstart+partTwoValue),passwordlength)
 
 result = ""
 i=0
@@ -41,10 +42,31 @@ while i < passwordlength:
     i+=1
 result2 = ""
 i=0
-while i < passwordlength:
-    x = ((passwordstart + partTwoValue)-1) + i
-    result2+= str(seed2[x])
-    i+=1
+#while i < passwordlength:
+#    x = ((passwordstart + partTwoValue)-1) + i
+#    result2+= str(seed2[x])
+#    i+=1
 
 print(f"Teil 1 mit der Länge {passwordlength}: {result}")
 print(f"Teil 2 mit der Länge {passwordlength}: {result2}")
+
+def calculateValue(targetlength: int, position: int, input: list = "abcde"):
+    charlength = int(0)
+    charlength = int(len(input))+targetlength(targetlength+1)/2
+    if charlength < position > charlength:
+        ValueError("Invalid position")
+    
+    p = position-1 #Hier schon -1 kann vlt zu Fehlern führen
+    
+    while p >= len(input):
+        t = p - len(input)
+        k = floor((isqrt(8*t+1)-1)/2+1)
+        start = len(input) + (k-1)*k/2
+        j = p-start
+        p = 2*k-2-j
+    
+    return input[p]
+
+#def calculateCode()
+
+calculateValue(100,42)
