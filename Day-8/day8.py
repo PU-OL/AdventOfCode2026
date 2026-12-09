@@ -4,7 +4,7 @@ input = "vnjqwtdb"
 passwordstart = 1683
 passwordlength = 16
 partTwoValue = 100000000000000
-#seed = "abcde"
+#input = "abcde"
 #passwordstart = 60
 #passwordlength = 8
 
@@ -31,42 +31,30 @@ def getKeyvalue(passwordstart, passwordlength, seed=input):
         count+=1
     return seed
 
-seed1 = getKeyvalue(passwordstart, passwordlength)
-#seed2 = getKeyvalue((passwordstart+partTwoValue),passwordlength)
 
-result = ""
-i=0
-while i < passwordlength:
-    x = (passwordstart-1) + i
-    result+= str(seed1[x])
-    i+=1
-result2 = ""
-i=0
-#while i < passwordlength:
-#    x = ((passwordstart + partTwoValue)-1) + i
-#    result2+= str(seed2[x])
-#    i+=1
+def calculateValue(position: int, input: list = "abcde"):
+    p = position-1 #Hier schon -1 kann vlt zu Fehlern führen
+    l = len(input)
+    while p >= l:
+        t = int(p - l)
+        k = floor((isqrt(8*t+1)-1)/2+1)
+        #k = (isqrt(8*t+1)-1)/2+1
+        start = l + (k-1)*k/2
+        j = p-start
+        p = 2*k-2-j
+    return input[int(p)]
+
+def calculateCode(passstartposition, passlength, input):
+    result = ""
+    input = list(input)
+    i=0
+    while i < passlength:
+        result+=calculateValue((passstartposition+i),input)
+        i+=1
+    return result
+
+result = calculateCode(passwordstart, passwordlength,input)
+result2 = calculateCode((passwordstart+partTwoValue),passwordlength, input)
 
 print(f"Teil 1 mit der Länge {passwordlength}: {result}")
 print(f"Teil 2 mit der Länge {passwordlength}: {result2}")
-
-def calculateValue(targetlength: int, position: int, input: list = "abcde"):
-    charlength = int(0)
-    charlength = int(len(input)+targetlength*(targetlength+1)/2)
-    if charlength < position > charlength:
-        ValueError("Invalid position")
-    
-    p = position-1 #Hier schon -1 kann vlt zu Fehlern führen
-    
-    while p >= len(input):
-        t = p - len(input)
-        k = floor((isqrt(8*t+1)-1)/2+1)
-        start = len(input) + (k-1)*k/2
-        j = p-start
-        p = 2*k-2-j
-    
-    return input[p]
-
-#def calculateCode()
-
-calculateValue(100,42)
